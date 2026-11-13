@@ -6,7 +6,7 @@ distinct, separately named function.
 For locks and thread safety, specify thread safety for XXX if it keeps the explanation compact.
 
 - `Set` — copies on addition and if key found  
-- `Delete` — deletes the value by the provided key.
+- `Delete` — removes the leaf at the key path; a missing key or a non-map segment is a no-op.
 
 # Copy-contract
 

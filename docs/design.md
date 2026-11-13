@@ -88,7 +88,8 @@ can be modified without affecting the container.
 - `Exists` — whether a value is stored at the provided key path; returns a `bool` and needs no copy,
   because no reference crosses the boundary
 - `Set` — writes the value and returns the `*Gonfig` receiver
-- `Delete` — removes the value and returns the `*Gonfig` receiver
+- `Delete` — removes the leaf at the key path (no-op on missing/non-map segments) and returns the
+  `*Gonfig` receiver
 
 
 ## Gonfig internal storage

@@ -111,8 +111,8 @@ func (gfg *Gonfig) Set(parts []string, value any) *Gonfig {
 	return gfg
 }
 
-// Delete removes a key by path parts;
-// missing paths and non-map segments are ignored, so callers need no existence check.
+// Delete removes the leaf at the key path; with no parts it clears the root.
+// Missing keys and non-map segments are a no-op, so callers need no existence check.
 func (gfg *Gonfig) Delete(parts ...string) *Gonfig {
 	gfg.rwMutex.Lock()
 	defer gfg.rwMutex.Unlock()

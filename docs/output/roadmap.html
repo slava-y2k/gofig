@@ -38,16 +38,16 @@ model↔implementation consistency findings:</p>
 <ul>
   <li><strong>Feature / decision items</strong> (3): implement <code>gonfig</code> tag, prepare the
     provider list, and drop the <code>bool</code> return from <code>Get</code>.</li>
-  <li><strong>Applied</strong> (2): <code>IC-015</code> “deep copy” wording and <code>[Get-copy]</code> — the
-    full deep copy for <code>Get</code> — both done (see §2).</li>
-  <li><strong>Consistency findings</strong>: 0 Critical, 1 Major, 8 Minor.</li>
+  <li><strong>Applied</strong> (3): <code>IC-015</code> “deep copy” wording, <code>[Get-copy]</code> — the
+    full deep copy for <code>Get</code>, and the <code>Delete</code> wording fix — all done (see §2).</li>
+  <li><strong>Consistency findings</strong>: 0 Critical, 0 Major, 8 Minor.</li>
   <li><strong>Model gaps</strong> (2): no method signatures in prose; zero value / errors / helpers undefined.</li>
 </ul>
 <p>Key insight: the model specifies a full <em>deep-copy</em> contract — <code>Get</code> and
 <code>Raw</code> both return deep copies, and every accepted or returned item is a deep copy. The code now
 implements that contract: <code>Get</code> returns a full deep copy, and <code>Raw</code>/<code>DeepCopyMap</code>
 deep-copy maps, slices, arrays, pointers, and structs. The remaining work is the <code>Get</code> signature
-decision and the doc-only wording fixes.</p>
+decision, the undocumented-code notes, and the feature items.</p>
 
 <h2>2. Applied</h2>
 <div class="trivial">
@@ -69,6 +69,12 @@ any leaf. The live-reference and sharing tests were rewritten as copy tests
 slice/typed-map/pointer/struct cases).</p>
 </div>
 
+<div class="trivial">
+<p><strong>[Delete-wording]</strong> — the model no longer contradicts the code: <code>Delete</code> is
+described as removing the leaf at the key path, with missing keys and non-map segments a no-op. No behavior
+change.</p>
+</div>
+
 <h2>3. Nearest work</h2>
 
 <div class="phase now">
@@ -84,14 +90,16 @@ and code return <code>(any, bool)</code>. Decide and make all sides agree.</p>
 <p class="meta">Not trivial — this touches the public API, tests, and examples.</p>
 </div>
 
-<h3>3.2 Remaining doc-only fixes</h3>
-<p>These are comment/doc-only edits. No behavior change, no test change, no API change.</p>
+<h3>3.2 Doc-only fixes</h3>
+<p>All three are applied; the table is kept as a record. These were comment/doc-only edits: no behavior
+change, no test change, no API change.</p>
 
 <table>
   <tr><th>Sev</th><th>Ref</th><th>Doc location</th><th>Fix</th></tr>
-  <tr><td class="sev-major">Major</td><td><code>Delete</code> described as “set value”</td>
-      <td class="mono">docs/design.md</td><td>“Delete — removes the leaf at the key path (no-op on missing/non-map
-          segments)”.</td></tr>
+  <tr><td class="sev-major"><s>Major</s></td><td><s><code>Delete</code> described as “set value”</s></td>
+      <td class="mono"><s>docs/design.md</s></td><td><s>“Delete — removes the leaf at the key path (no-op on missing/non-map
+          segments)”.</s> <strong>Applied</strong> — <code>docs/design.md:91-92</code> now says exactly that;
+          <code>docs/code.md:9</code> and <code>gonfig.go:114-115</code> aligned.</td></tr>
   <tr><td class="sev-major"><s>Major</s></td><td><s>“empty key → nil” wording</s></td>
       <td class="mono"><s>docs/design.md</s></td><td><s><code>Set</code>/<code>Delete</code> return <code>*Gonfig</code>, not
           nil; <code>Get()</code> with no parts returns the root map with <code>true</code>. Fix the prose.</s> <strong>Applied.</strong></td></tr>
@@ -138,7 +146,7 @@ following the existing <code>provider/keyvalue</code> pattern (separate module, 
 <h2>4. Suggested sequence</h2>
 <ol>
   <li><strong>Next:</strong> settle the <code>Get</code> signature (§3.1).</li>
-  <li><strong>Then:</strong> the remaining doc-only fixes (§3.2–3.3).</li>
+  <li><strong>Then:</strong> the undocumented-code notes (§3.3).</li>
   <li><strong>Then:</strong> Phase B — provider list + first provider.</li>
   <li><strong>Last:</strong> Phase C — <code>gonfig</code> tag.</li>
 </ol>

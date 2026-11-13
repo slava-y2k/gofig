@@ -10,16 +10,16 @@ model↔implementation consistency findings:
 
 - **Feature / decision items** (3): implement `gonfig` tag, prepare the
   provider list, and drop the `bool` return from `Get`.
-- **Applied** (2): `IC-015` "deep copy" wording and `[Get-copy]` — the full
-  deep copy for `Get` — both done (see §2).
-- **Consistency findings**: 0 Critical, 1 Major, 8 Minor.
+- **Applied** (3): `IC-015` "deep copy" wording, `[Get-copy]` — the full
+  deep copy for `Get`, and the `Delete` wording fix — all done (see §2).
+- **Consistency findings**: 0 Critical, 0 Major, 8 Minor.
 - **Model gaps** (2): no method signatures in prose; zero value / errors / helpers undefined.
 
 Key insight: the model specifies a full *deep-copy* contract — `Get` and
 `Raw` both return deep copies, and every accepted or returned item is a deep copy. The code now
 implements that contract: `Get` returns a full deep copy, and `Raw`/`DeepCopyMap` deep-copy maps,
-slices, arrays, pointers, and structs. The remaining work is the `Get` signature decision and the
-doc-only wording fixes.
+slices, arrays, pointers, and structs. The remaining work is the `Get` signature decision, the
+undocumented-code notes, and the feature items.
 
 ## 2. Applied
 
@@ -36,6 +36,9 @@ doc-only wording fixes.
 > tests (`TestGetWholeConfigReturnsCopy`, `TestGetMapValueReturnsCopy`, `TestGetSliceReturnsCopy`,
 > `TestGetTypedMapReturnsCopy`, plus `DeepCopyMap` slice/typed-map/pointer/struct cases).
 
+> **[Delete-wording]** — the model no longer contradicts the code: `Delete` is described as removing the
+> leaf at the key path, with missing keys and non-map segments a no-op. No behavior change.
+
 ## 3. Nearest work
 
 ### 3.1 Decide the `Get` signature
@@ -50,13 +53,14 @@ and code return `(any, bool)`. Decide and make all sides agree.
 
 *Not trivial — this touches the public API, tests, and examples.*
 
-### 3.2 Remaining doc-only fixes
+### 3.2 Doc-only fixes
 
-These are comment/doc-only edits. No behavior change, no test change, no API change.
+All three are applied; the table is kept as a record. These were comment/doc-only edits: no behavior
+change, no test change, no API change.
 
 | Sev | Ref | Doc location | Fix |
 |-----|-----|--------------|-----|
-| **Major** | `Delete` described as "set value" | `docs/design.md` | "Delete — removes the leaf at the key path (no-op on missing/non-map segments)". |
+| ~~**Major**~~ | ~~`Delete` described as "set value"~~ | ~~`docs/design.md`~~ | ~~"Delete — removes the leaf at the key path (no-op on missing/non-map segments)".~~ **Applied** — `docs/design.md:91-92` now says exactly that; `docs/code.md:9` and `gonfig.go:114-115` aligned. |
 | ~~**Major**~~ | ~~"empty key → nil" wording~~ | ~~`docs/design.md`~~ | ~~`Set`/`Delete` return `*Gonfig`, not nil; `Get()` with no parts returns the root map with `true`. Fix the prose.~~ **Applied.** |
 | ~~**Major**~~ | ~~"overloaded methods"~~ | ~~`docs/code.md`~~ | ~~"constructor variants" — Go has no overloading (already correct at `docs/design.md`).~~ **Applied** — `docs/code.md:3` now calls `NewWithXXX` "an emulation of method overloading". |
 
@@ -95,6 +99,6 @@ the doc-only fixes, and the provider list are settled.
 ## 4. Suggested sequence
 
 1. **Next:** settle the `Get` signature (§3.1).
-2. **Then:** the remaining doc-only fixes (§3.2–3.3).
+2. **Then:** the undocumented-code notes (§3.3).
 3. **Then:** Phase B — provider list + first provider.
 4. **Last:** Phase C — `gonfig` tag.

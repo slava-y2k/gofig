@@ -5,7 +5,6 @@
 - In Get method bool return is not required
 
 # Code items 
-Major	contradiction	gonfig.go:97-111 vs docs/design.md:34 — the model describes Delete as "set value by provided key"; the implementation removes the leaf (gonfig.go:107, deletePath at gonfig.go:191-200).
 Minor	undocumented-code	gonfig.go:9-10 — ErrNilProvider is public and returned on a nil provider (gonfig.go:35-37); the model defines no error value.
 Minor	undocumented-code	gonfig.go:12-22 — the usable zero value and the empty New() constructor are not in the model; only generic NewXXX constructors are mentioned (docs/design.md:19).
 Minor	undocumented-code	gonfig.go:25-57 — concrete constructors and their semantics (nil input to empty, provider error propagation, snapshot of another container) are undefined; the model has only the NewXXX placeholder.
@@ -54,3 +53,9 @@ gap No definition of the zero value, errors, or helper functions.
   overloading — Go has no overloading, so each variant is a distinct, separately named function.
   Applied | `docs/code.md:3` — the `NewWithXXX` line now reads "an emulation of method overloading";
   `docs/design.md:67` — aligned to the same wording.
+
+- "`Delete` described as set value" fixed: the model now says `Delete` removes the leaf at the key path and is
+  a no-op on missing keys and non-map segments — the same rule `deletePath` implements.
+  Applied | `docs/design.md:91-92` — the `Delete` bullet; `docs/code.md:9` — the same contract in the code
+  conventions; `gonfig.go:114-115` — the method comment names the leaf removal, the root-clear case, and the
+  no-op branches.

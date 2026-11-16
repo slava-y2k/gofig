@@ -1,14 +1,25 @@
 
-# Design Idea
+# Idea
 Main doc that describes the idea from a technical perspective.
 
-# Domain terms
+
+# Model
+
+Configuration is a tree item where 
+
+**key-value pair(s)** —  
+
+
+# Model  terms
 - **key-value pair(s)** — refers to a configuration key together with its value.
 - **Gonfig** — the configuration container type; its methods are listed under Collection methods and Access methods by key, and its constructors are `New` and `NewWithXXX`.
 - **Provider** — an abstraction of a collection of key-value pairs for Gonfig.
 - **copy-contract** — the rule for every value that crosses the `Gonfig` boundary: every accepted or returned
   item is a deep copy, so no caller can modify the container's internal state through a reference.
 - **deep copy** — if a value is a map or another reference type, a new copy is created for it.
+
+
+
 
 ## Diagram
 
